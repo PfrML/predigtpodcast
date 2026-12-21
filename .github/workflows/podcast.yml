@@ -1,0 +1,69 @@
+name: Predigtpodcast
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['stand.txt', 'README.md']
+concurrency:
+  group: podcast-pages
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    outputs:
+      stamp: ${{ steps.feed.outputs.stamp }}
+      publish: ${{ steps.feed.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user Pillow
+      - id: feed
+        run: |
+          python3 aktualisieren.py
+          if [ -f neu.txt ]; then echo "stamp=$(cat neu.txt)" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.feed.outputs.publish == 'true'
+        run: |
+          mkdir public
+          cp index.html cover.jpg public/
+      - if: steps.feed.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - id: page
+        uses: actions/deploy-pages@v4
+  record:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - env:
+          STAMP: ${{ needs.build.outputs.stamp }}
+        run: |
+          echo "$STAMP" > stand.txt
+          grep -Exq '[0-9a-f]{64}' stand.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stand.txt
+          git diff --cached --quiet || (git commit -m 'Veröffentlichten Podcaststand speichern' && git push)
