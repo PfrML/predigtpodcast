@@ -33,7 +33,7 @@ jobs:
           mkdir public
           cp index.html cover.jpg public/
       - if: steps.feed.outputs.publish == 'true'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
   deploy:
@@ -49,7 +49,7 @@ jobs:
       url: ${{ steps.page.outputs.page_url }}
     steps:
       - id: page
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   record:
     needs: [build, deploy]
     runs-on: ubuntu-latest
