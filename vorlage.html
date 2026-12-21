@@ -5,14 +5,14 @@ article{background:linear-gradient(115deg,#370c37,#641457 70%,#7c176d);border-ra
 .controls{margin:20px 0 12px}.controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}.controls button:hover{background:#ffffff20}#play,#play:hover{background:#ffda46;color:#35102e;width:58px;height:58px}select{margin-left:auto;background:#ffffff14;border:1px solid #ffffff70;border-radius:24px;padding:7px;font-size:14px}option{color:#34102d}svg{display:block;width:26px;height:26px;fill:currentColor}#play svg{width:30px;height:30px}.bar{font-variant-numeric:tabular-nums;font-size:13px;gap:10px}#pos{flex:1;min-width:0;height:24px;accent-color:#ffda46;margin:0}#msg{font-size:13px;color:#ffebaf}aside{font-size:13px;margin:12px 0;color:#625266}.arch{margin:32px 0 10px;justify-content:space-between}h3{font-size:24px;letter-spacing:-.03em}#query{cursor:text;border:1px solid #d6ccd6;padding:10px 14px;border-radius:22px;width:210px;font-size:15px}.row{text-align:left;padding:13px 10px;border-top:1px solid #e8e2e8;width:100%}.row:hover,.row[aria-current=true]{background:#faf1f8}.row img{width:58px;border-radius:7px}.row b{display:block;font-size:17px}.row span:nth-last-child(2){margin-left:auto;font-size:14px;white-space:nowrap}.round{border:1px solid #e7c4df;color:#901578;display:grid;place-items:center;border-radius:50%;width:38px;height:38px;flex-shrink:0}.round svg{width:19px}footer{border-top:1px solid #eee;padding:18px 0;justify-content:space-between;flex-wrap:wrap}#list{max-height:430px;overflow:auto}#list:empty:after{content:"Keine passende Predigt gefunden.";display:block;padding:18px}
 @media(max-width:720px){main{padding:14px}header{flex-wrap:wrap;gap:10px;margin-bottom:16px}header img{width:56px}header div{flex:1}header p{font-size:12px}nav{width:100%;margin:2px 0 0}article{display:block;padding:20px;border-radius:15px}#art{float:left;width:90px;margin:0 15px 14px 0}#meta{font-size:11px;letter-spacing:.7px}#desc{clear:both;font-size:15px;padding-top:5px}h2{overflow-wrap:anywhere}h3{font-size:20px}.arch{margin-top:24px;flex-wrap:wrap;gap:10px}#query{width:100%;font-size:16px}.row{gap:10px;padding:12px 1px}.row img{width:44px}.row b{font-size:15px}.round{width:30px;height:30px}.controls{gap:7px}.row small{font-size:12px}#play{width:52px;height:52px}}
 @media(max-width:360px){.row img{display:none}#art{width:75px}article{padding:14px}}
-</style>
-<main><header><img src="LOGO_SRC" alt=""><div><h1>Mitten im Leben. Mit Gott.</h1><p>Predigten aus der Friedenskirche Vöcklabruck · Pfarrer Markus Lang</p></div><nav><a target="_blank" rel="noopener" href="https://soundcloud.com/markus-lang-305866516">SoundCloud</a><a href="https://feeds.soundcloud.com/users/soundcloud:users:822287377/sounds.rss" target="_blank" rel="noopener">RSS-Feed</a></nav></header>
+nav{flex-shrink:0;align-items:center;flex-wrap:wrap}nav a{white-space:nowrap}main{padding-bottom:8px}aside{margin:9px 0 0} @media(max-width:720px){header{margin-bottom:10px}nav{gap:6px 15px;font-size:14px}nav a{padding:5px 0}aside{font-size:12px}} @media(max-width:350px){nav{gap:5px 9px;font-size:13px}}</style>
+<main><header><img src="LOGO_SRC" alt=""><div><h1>Mitten im Leben. Mit Gott.</h1><p>Predigten aus der Friedenskirche Vöcklabruck · Pfarrer Markus Lang</p></div><nav><a target="_blank" rel="noopener" href="https://soundcloud.com/markus-lang-305866516">SoundCloud</a><a href="https://feeds.soundcloud.com/users/soundcloud:users:822287377/sounds.rss" target="_blank" rel="noopener">RSS-Feed</a><a id="predigtarchiv" href="https://www.evang-voecklabruck.at/kommende-termine/zum-nachdenken/predigten-zum-nachhoren" target="_blank" rel="noopener" hidden>Predigtarchiv</a></nav></header>
 <article><img id="art" alt=""><div><div id="meta"></div><h2 id="title" aria-live="polite"></h2><p id="desc"></p><button id="more">Mehr lesen</button>
 <audio id="sound" preload="none"></audio><div class="controls"><button id="play" aria-label="Abspielen"></button><button id="back" aria-label="15 Sekunden zurück"></button><button id="next" aria-label="30 Sekunden vor"></button><select id="speed" aria-label="Wiedergabegeschwindigkeit"><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div>
 <div class="bar"><span id="now">0:00</span><input id="pos" type="range" min="0" value="0" step="1" aria-label="Position"><span id="end"></span></div><p id="msg" role="status"></p></div></article>
-<aside><span id="note"></span> <a id="direct" target="_blank" rel="noopener">Folge auf SoundCloud</a></aside>
+<aside><span id="note"></span></aside>
 <div id="archive"><div class="arch"><h3 id="count"></h3><input id="query" type="search" placeholder="Predigten suchen …" aria-label="Predigten durchsuchen"></div><div id="list"></div></div>
-<footer><span>Evangelische Pfarrgemeinde A.B. Vöcklabruck</span><a href="https://www.evang-voecklabruck.at/kommende-termine/zum-nachdenken/predigten-zum-nachhoren" target="_blank" rel="noopener">Zum Predigtarchiv</a></footer></main>
+</main>
 <script>
 const data=EP_DATA,local=OFFLINE_DATA;
 const $=id=>document.getElementById(id),a=$('sound'),seek=$('pos'),txt=(id,s)=>$(id).textContent=s;
@@ -31,7 +31,7 @@ function description(){let full=data[idx].text,short=full.split(/\n/)[0];if(shor
 $('more').onclick=()=>{expanded=!expanded;description()};
 function select(i){
  a.pause();a.removeAttribute('src');a.load();idx=i;expanded=loaded=false;let e=data[i];
- $('art').src=e.art;txt('title',e.title);txt('meta',[i?'':'Aktuelle Predigt',e.date,e.detail].filter(Boolean).join(' · '));description();$('direct').href=e.link;txt('msg','');txt('note',!i&&local?'Diese Folge ist in der Testdatei enthalten.':'Beim Abspielen wird Audio von SoundCloud geladen.');seek.max=e.duration.split(':').reduce((n,s)=>n*60+Number(s),0)||1;txt('end',e.duration);update(0);list();state()
+ $('art').src=e.art;txt('title',e.title);txt('meta',[i?'':'Aktuelle Predigt',e.date,e.detail].filter(Boolean).join(' · '));description();txt('msg','');txt('note',!i&&local?'Diese Folge ist in der Testdatei enthalten.':'Beim Abspielen wird Audio von SoundCloud geladen.');seek.max=e.duration.split(':').reduce((n,s)=>n*60+Number(s),0)||1;txt('end',e.duration);update(0);list();state()
 }
 function list(){
  const q=$('query').value.trim().toLowerCase(),l=$('list');l.replaceChildren();
@@ -39,10 +39,21 @@ function list(){
  let b=document.createElement('button');b.className='row';b.setAttribute('aria-current',i===idx);b.innerHTML='<img alt=""><span><b></b><small></small></span><span></span><span class="round">'+icon(i===idx&&!a.paused)+'</span>';b.children[0].src=e.art;b.querySelector('b').textContent=e.title;b.querySelector('small').textContent=e.date;b.children[2].textContent=e.duration;b.onclick=()=>{if(idx!==i)select(i);toggle();$('play').focus({preventScroll:true});$('art').scrollIntoView({block:'nearest'})};l.append(b)});txt('count',q?l.childElementCount+' Treffer':'Alle Predigten ('+data.length+')')
 }
 $('query').oninput=list;
-function fail(){txt('msg','Audio konnte nicht geladen werden. Bitte erneut versuchen oder den Link unter dem Player öffnen.');loaded=false;state()}
+function fail(){txt('msg','Audio konnte nicht geladen werden. Bitte erneut versuchen oder oben SoundCloud öffnen.');loaded=false;state()}
 function toggle(){if(!a.paused){a.pause();return}if(!loaded){a.src=idx===0&&local?local:data[idx].url;loaded=true}a.playbackRate=+$('speed').value;txt('msg','Audio lädt …');a.play().catch(err=>{if(err.name!=='AbortError')fail()})}
 $('play').onclick=toggle;$('speed').onchange=()=>a.playbackRate=+$('speed').value;
 a.onloadedmetadata=()=>{if(isFinite(a.duration)){seek.max=Math.floor(a.duration);txt('end',clock(a.duration))}if(+seek.value)a.currentTime=+seek.value};
 a.ontimeupdate=()=>{if(a.readyState)update(a.currentTime)};a.onplaying=()=>{state();txt('msg','')};a.onpause=()=>{state();if(!a.error)txt('msg','')};a.onerror=()=>{if(a.hasAttribute('src'))fail()};a.onended=()=>{jump(0);state()};
-if(location.hash==='#kompakt')$('archive').hidden=true;select(0);
+if(location.hash==='#kompakt'){
+ $('archive').hidden=true;
+ $('predigtarchiv').hidden=false;
+ if(parent!==window){
+  const main=document.querySelector('main');
+  const reportHeight=()=>parent.postMessage({type:'vb-podcast-height',height:Math.ceil(main.getBoundingClientRect().height)},'https://www.evang-voecklabruck.at');
+  new ResizeObserver(reportHeight).observe(main);
+  window.addEventListener('load',reportHeight);
+  window.addEventListener('message',e=>{if(e.source===parent&&e.origin==='https://www.evang-voecklabruck.at'&&e.data==='vb-podcast-size')reportHeight()});
+ }
+}
+select(0);
 </script></html>
